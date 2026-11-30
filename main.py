@@ -7,7 +7,28 @@ import os
 import sys
 import pygame
 from PIL import Image, ImageSequence
+import asyncio
+import pygame
 
+# Keep pygame.init() and screen setup at the top level
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+clock = pygame.time.Clock()
+
+async def main():
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        # --- Your existing game logic and drawing code goes here ---
+
+        pygame.display.flip()
+        clock.tick(60)
+        await asyncio.sleep(0)  # Required for Pygbag to yield to the browser
+
+asyncio.run(main())
 # Suppress ALSA warnings in headless/cloud environments
 os.environ["SDL_AUDIODRIVER"] = "dummy"
 
